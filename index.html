@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flōw — A to-do app that actually works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Karla:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <!-- Styles extracted to 3 separate files for better maintainability -->
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./layout.css" />
+  <link rel="stylesheet" href="./responsive.css" />
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Fl<em>ō</em>w</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#cta" class="nav-btn">Try it free</a></li>
+    <li>
+      <button id="themeToggle" class="theme-switch" aria-label="Toggle Dark Mode">
+        <span class="switch-thumb">
+          <!-- Sun Icon -->
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <!-- Moon Icon -->
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </span>
+      </button>
+    </li>
+  </ul>
+  <button class="hamburger" id="hbg" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mob">
+  <a href="#features" onclick="closeMob()">Features</a>
+  <a href="#how" onclick="closeMob()">How it works</a>
+  <a href="#pricing" onclick="closeMob()">Pricing</a>
+  <a href="#faq" onclick="closeMob()">FAQ</a>
+  <a href="#cta" onclick="closeMob()" style="color:var(--orange)">Try it free →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" style="background:var(--cream); position: relative;">
+
+<!-- Parallax background -->
+<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0;">
+  <div class="parallax-shape" style="position: absolute; top: 15%; left: 8%; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, var(--orange) 0%, transparent 70%); opacity: 0.1;" data-speed="-2"></div>
+  <div class="parallax-shape" style="position: absolute; top: 60%; right: 5%; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, var(--green) 0%, transparent 60%); opacity: 0.08;" data-speed="3"></div>
+  <div class="parallax-shape" style="position: absolute; top: 30%; left: 55%; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, var(--orange2) 0%, transparent 70%); opacity: 0.05;" data-speed="1.5"></div>
+</div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Built for people who actually do things</div>
+    <h1 class="hero-h1">
+      Stop <span class="strikethrough">drowning</span><br>
+      in your own<br>
+      <span class="scribble-wrap">to-do list<svg class="scribble-svg drawn" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2,8 C35,3 70,11 100,5 C130,-1 165,9 198,5"/></svg></span>.
+    </h1>
+    <p class="hero-sub">
+      Flōw is a task manager that <strong>learns how you work</strong> and quietly handles the prioritization for you. No methodology required. No 47 views to configure. <strong>Just your work, organized.</strong>
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-main">Start for free — no card needed</a>
+      <a href="#how" class="btn-ghost">
+        See how it works
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <p class="hero-note">14-day free trial · Cancel anytime, for real · No dark patterns</p>
+  </div>
+
+  <div class="app-float-wrapper">
+  <div class="hero-app reveal">
+    <div class="app-topbar">
+      <div class="app-dot" style="background:#ff5f57"></div>
+      <div class="app-dot" style="background:#febc2e"></div>
+      <div class="app-dot" style="background:#28c840"></div>
+      <span class="app-title">flōw — Thursday</span>
+    </div>
+    <div class="app-body">
+      <div class="app-date">Today · Apr 24, 2026</div>
+      <div class="app-section-title">Focus tasks</div>
+      <div class="task done">
+        <div class="task-cb">✓</div>
+        <span class="task-name">Reply to Sarah re: Q2 brief</span>
+        <span class="task-tag tag-work">Work</span>
+      </div>
+      <div class="task done">
+        <div class="task-cb">✓</div>
+        <span class="task-name">Morning standup with team</span>
+        <span class="task-tag tag-call">Call</span>
+      </div>
+      <div class="task done">
+        <div class="task-cb">✓</div>
+        <span class="task-name">Draft newsletter intro</span>
+        <span class="task-tag tag-write">Write</span>
+      </div>
+      <div class="task">
+        <div class="task-cb"></div>
+        <span class="task-name">Review landing page copy</span>
+        <span class="task-tag tag-work">Work</span>
+      </div>
+      <div class="task">
+        <div class="task-cb"></div>
+        <span class="task-name">Send invoice to Mako Studio</span>
+        <span class="task-tag tag-work">Work</span>
+      </div>
+      <div class="app-progress">
+        <div class="progress-label"><span>3 of 5 done</span><span>60%</span></div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+      <div class="app-ai-hint">
+        <span class="spark">↳</span>
+        <span>Flōw moved "Send invoice" to today — it's been in your backlog 8 days.</span>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span class="trust-label">Used daily at</span>
+  <div class="trust-names">
+    <span class="trust-name">Notion</span>
+    <span class="trust-name">Linear</span>
+    <span class="trust-name">Vercel</span>
+    <span class="trust-name">Stripe</span>
+    <span class="trust-name">Loom</span>
+    <span class="trust-name">Raycast</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-wrap">
+    <p class="section-kicker reveal">The honest part</p>
+    <h2 class="section-h2 reveal">Your current setup<br>is kind of <em>a mess.</em></h2>
+    <p class="section-lead reveal">We're not judging — it happens to everyone. Here's the three things that actually go wrong:</p>
+    <div class="honest-list">
+      <div class="honest-item reveal">
+        <div class="honest-title">You have too many lists</div>
+        <p class="honest-desc">One in Notion, one in your notes app, one scrawled on the back of a receipt. None of them are "the real one." All of them feel wrong.</p>
+      </div>
+      <div class="honest-item reveal">
+        <div class="honest-title">You re-prioritize instead of doing</div>
+        <p class="honest-desc">Every morning you spend 20 minutes "organizing" instead of working. It feels productive. It isn't. It's procrastination with better aesthetics.</p>
+      </div>
+      <div class="honest-item reveal">
+        <div class="honest-title">Things fall through the cracks</div>
+        <p class="honest-desc">That email you meant to reply to. The invoice sitting in drafts. The thing your manager asked for two weeks ago. Yep. That's what we fix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-wrap">
+    <p class="section-kicker reveal">What's actually in it</p>
+    <h2 class="section-h2 reveal">Features that earn<br>their <em>keep.</em></h2>
+    <p class="section-lead reveal">No "enterprise dashboard." No setup wizard. Just the things that make your day actually work.</p>
+    <div class="features-editorial">
+      <div class="feat-big reveal tilt-card">
+        <div class="feat-bg-num">AI</div>
+        <div style="margin-bottom:28px">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="22" stroke="var(--border)" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="11" fill="var(--orange)" fill-opacity=".1" stroke="var(--orange)" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="3.5" fill="var(--orange)"/>
+            <line x1="32" y1="10" x2="32" y2="21" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="32" y1="43" x2="32" y2="54" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="10" y1="32" x2="21" y2="32" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="43" y1="32" x2="54" y2="32" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="feat-em">Core feature</p>
+        <h3 class="feat-title">AI that actually learns you</h3>
+        <p class="feat-desc">After one week, Flōw knows when you're sharpest, what you always push off, and what's been sitting too long. It surfaces the right task at the right time — without you having to think about it.</p>
+      </div>
+      <div class="feat-small reveal tilt-card">
+        <p class="feat-em">Capture</p>
+        <h3 class="feat-title">Add a task in 1.5 seconds</h3>
+        <p class="feat-desc">Global hotkey, Siri shortcut, or just type. It ends up in the right place. We time it at 1.5 seconds on average. We're proud of that.</p>
+      </div>
+      <div class="feat-small reveal tilt-card">
+        <p class="feat-em">Integrations</p>
+        <h3 class="feat-title">50+ tools, zero friction</h3>
+        <p class="feat-desc">Slack messages, GitHub issues, emails — Flōw pulls action items in automatically so you can stop copying things by hand like it's 2009.</p>
+      </div>
+      <div class="feat-small reveal tilt-card">
+        <p class="feat-em">Focus</p>
+        <h3 class="feat-title">One thing at a time</h3>
+        <p class="feat-desc">Calm Mode hides everything except your single next task. Sounds obvious. Somehow no one else does it right. We do.</p>
+      </div>
+      <div class="feat-small reveal tilt-card">
+        <p class="feat-em">Insights</p>
+        <h3 class="feat-title">See where the week went</h3>
+        <p class="feat-desc">Honest weekly reports. Where you were productive, where you got stuck, how long tasks really took. No vanity metrics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-wrap">
+    <p class="section-kicker reveal">Setup in minutes</p>
+    <h2 class="section-h2 reveal">Getting started<br>isn't a <em>project.</em></h2>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="how-num">01</div>
+        <h3 class="how-title">Connect your stuff</h3>
+        <p class="how-desc">Link your email, Slack, or GitHub. Takes about 3 minutes. We ask for the minimum permissions we need and no more.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-num">02</div>
+        <h3 class="how-title">Add your tasks</h3>
+        <p class="how-desc">Dump everything you've been meaning to do. Doesn't have to be organized. Flōw handles the sorting.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-num">03</div>
+        <h3 class="how-title">Let it observe</h3>
+        <p class="how-desc">For the first week, just work normally. The AI watches what you do and when. No surveys, no setup questionnaires.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-num">04</div>
+        <h3 class="how-title">Open it each morning</h3>
+        <p class="how-desc">Your day is already planned. Today's 3–5 most important tasks, ready to go. You just start doing them.</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item reveal">
+        <div class="stat-n"><span data-count="120000">0</span></div>
+        <div class="stat-l">People using Flōw<br>right now</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-n"><span data-count-dec="3.2">0</span><em>h</em></div>
+        <div class="stat-l">Average hours saved<br>per week</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-n"><span data-count="98">0</span><em>%</em></div>
+        <div class="stat-l">Would recommend<br>to a friend</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-n"><span data-count="50">0</span><em>+</em></div>
+        <div class="stat-l">Integrations<br>available today</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-wrap">
+    <p class="section-kicker reveal">Straightforward pricing</p>
+    <h2 class="section-h2 reveal">Pay for what<br>you <em>actually use.</em></h2>
+    <p class="section-lead reveal">No hidden tiers. The price you see is the price you pay.</p>
+    <div class="pricing-grid">
+      <div class="plan reveal tilt-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-tagline">For testing the waters before you commit.</div>
+        <div class="plan-price">Free</div>
+        <div class="plan-per">forever, no expiry</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feats">
+          <li>Up to 50 tasks/month</li>
+          <li>3 integrations</li>
+          <li>Basic AI suggestions</li>
+          <li>7-day task history</li>
+          <li class="no">Team workspaces</li>
+          <li class="no">Focus analytics</li>
+        </ul>
+        <a href="#cta" class="plan-cta plan-cta-outline">Get started</a>
+      </div>
+      <div class="plan highlight reveal tilt-card">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-tagline">For individuals serious about their time.</div>
+        <div class="plan-price">$<span style="font-size:2.8rem;font-style:italic">12</span></div>
+        <div class="plan-per">per month · billed monthly</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feats">
+          <li>Unlimited tasks</li>
+          <li>All 50+ integrations</li>
+          <li>Full AI prioritization</li>
+          <li>Unlimited history</li>
+          <li>1 shared workspace</li>
+          <li>Focus analytics dashboard</li>
+        </ul>
+        <a href="#cta" class="plan-cta plan-cta-solid">Start 14-day trial</a>
+      </div>
+      <div class="plan reveal tilt-card">
+        <div class="plan-name">Team</div>
+        <div class="plan-tagline">For teams that want everyone in sync.</div>
+        <div class="plan-price">$<span style="font-size:2.8rem;font-style:italic">38</span></div>
+        <div class="plan-per">per month · up to 10 people</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feats">
+          <li>Everything in Pro</li>
+          <li>Unlimited workspaces</li>
+          <li>Workload balancing AI</li>
+          <li>Admin controls & audit log</li>
+          <li>SAML SSO</li>
+          <li>Dedicated onboarding call</li>
+        </ul>
+        <a href="#cta" class="plan-cta plan-cta-outline">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-wrap">
+    <p class="section-kicker reveal">Real people, real takes</p>
+    <h2 class="section-h2 reveal">What they said<br>after the first <em>week.</em></h2>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I was skeptical because <strong class="text-highlight reveal">every app promises this</strong>. Then I watched it reschedule three tasks I'd been avoiding for two weeks and put them on my morning list. Fine. It works."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:#FEF3EB;color:var(--orange)">SR</div>
+          <div><div class="testi-pname">Selena R.</div><div class="testi-prole">Product designer</div></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Our sprint velocity went up after the team started using it. I don't <strong>fully understand why</strong> but I'm not questioning it."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:#EEF4F1;color:var(--green)">MK</div>
+          <div><div class="testi-pname">Marcus K.</div><div class="testi-prole">Engineering lead</div></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Calm Mode is the only feature I've ever used that made me sit down and <strong class="text-highlight reveal">actually finish something</strong> instead of starting four other things."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:#EEF0F8;color:#4A6FA5">AP</div>
+          <div><div class="testi-pname">Aisha P.</div><div class="testi-prole">Solo founder</div></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I've tried every productivity app. Flōw is the first one I actually <strong>still use after 3 months</strong>. That says everything."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:#F0F9F4;color:#2D7A4F">TN</div>
+          <div><div class="testi-pname">Tom N.</div><div class="testi-prole">CTO, Kojo Labs</div></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"It figured out I do my best writing before 9am and <strong>stopped scheduling other things</strong> in that slot. Creepy. Helpful. Both."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:#FFF9EB;color:#C07A0A">JL</div>
+          <div><div class="testi-pname">Jade L.</div><div class="testi-prole">Content lead</div></div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Setup was genuinely 4 minutes. I've spent longer <strong>filling in onboarding surveys</strong> for other apps than it took to get Flōw running."</p>
+        <div class="testi-person">
+          <div class="testi-av" style="background:#F3EEF9;color:#7C5AC4">RC</div>
+          <div><div class="testi-pname">Ryan C.</div><div class="testi-prole">Freelance developer</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-wrap">
+    <div style="max-width:680px;margin:0 auto">
+      <p class="section-kicker reveal">Honest answers</p>
+      <h2 class="section-h2 reveal">The questions<br>everyone actually asks.</h2>
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <button class="faq-q">Is my data private? Who can see it? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Only you. We encrypt everything at rest and in transit. We don't sell your data or train on it without explicit permission. We're SOC 2 Type II certified. If you delete your account, your data is gone within 30 days — no "archived indefinitely" nonsense.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Does the AI actually get better, or is that just marketing? <span class="faq-icon">+</span></button>
+          <div class="faq-a">It genuinely improves. After week one it starts learning your patterns. After month one most people notice a meaningful difference in how accurate the prioritization is. We track this and it's real — not just a line in the copy.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I import from Todoist / Notion / Asana? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes. One-click import from Todoist, Notion, Asana, ClickUp, and plain CSV. Takes about a minute and your tags, due dates, and projects all come across cleanly.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What happens if I want to cancel? <span class="faq-icon">+</span></button>
+          <div class="faq-a">You cancel from Settings in two clicks. No "call to cancel," no confirmation email you have to respond to, no 30-day notice. It just stops billing you at the next cycle. We hate dark patterns as much as you do.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is there a mobile app? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes — native iOS and Android apps, both fully featured (not watered-down mobile versions). Also a macOS and Windows desktop app, plus Chrome and Safari extensions for quick capture.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What if I don't like it? <span class="faq-icon">+</span></button>
+          <div class="faq-a">The free plan exists so you can actually test it before paying a cent. If you try Pro and it's not for you, we give you a refund within the first 30 days, no questions asked. Email us at hello@flowapp.so.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-wrap" style="position:relative;z-index:1">
+    <p class="section-kicker reveal">You made it this far</p>
+    <h2 class="cta-h2 reveal">You already know<br>you're going to <em>try it.</em></h2>
+    <p class="cta-sub reveal">Takes 3 minutes to set up. Free for as long as you want. No credit card required until you decide to upgrade.</p>
+    <form class="cta-form reveal" id="ctaForm">
+      <input class="cta-input" type="email" id="ctaEmail" placeholder="your@email.com" required/>
+      <button type="submit" class="cta-submit">Get started free</button>
+    </form>
+    <p class="cta-note reveal" id="ctaNote">We'll send you a setup link. That's it. No newsletter you didn't ask for.</p>
+    <p class="success-state" id="ctaSuccess">Done. Check your inbox — setup link is on its way. 🎉</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="footer-logo">Fl<em>ō</em>w</a>
+      <p class="footer-bio">A task manager that works like a thoughtful colleague, not a filing cabinet. Made by a small team that got tired of using bad tools.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Product</h5>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Integrations</a></li>
+        <li><a href="#">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Flōw Inc. · Built by people who also use it.</p>
+    <div class="socials">
+      <a class="social-a" href="#" aria-label="Twitter">𝕏</a>
+      <a class="social-a" href="#" aria-label="LinkedIn">in</a>
+      <a class="social-a" href="#" aria-label="GitHub">⌥</a>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="Back to top">↑</button>
+
+<script>
+  /* nav */
+  const nav = document.getElementById('nav');
+  const st = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 50);
+    st.classList.toggle('show', scrollY > 500);
+  });
+  st.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  /* hamburger */
+  const hbg = document.getElementById('hbg');
+  const mob = document.getElementById('mob');
+  hbg.addEventListener('click', () => {
+    hbg.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMob() {
+    hbg.classList.remove('open');
+    mob.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* reveal */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const siblings = Array.from(e.target.parentNode.children).filter(c => c.classList.contains('reveal'));
+      e.target.style.transitionDelay = (siblings.indexOf(e.target) * 0.07) + 's';
+      e.target.classList.add('in');
+      ro.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* counters */
+  function runCounter(el, target, isDecimal) {
+    const dur = 1600, start = performance.now();
+    (function frame(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = isDecimal ? (target * ease).toFixed(1) : Math.floor(target * ease).toLocaleString();
+      if (t < 1) requestAnimationFrame(frame);
+    })(performance.now());
+  }
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      if (el.dataset.count) runCounter(el, +el.dataset.count, false);
+      if (el.dataset.countDec) runCounter(el, +el.dataset.countDec, true);
+      co.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count],[data-count-dec]').forEach(el => co.observe(el));
+
+  /* faq */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* form */
+  document.getElementById('ctaForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('ctaNote').style.display = 'none';
+    const s = document.getElementById('ctaSuccess');
+    s.style.display = 'block';
+    s.style.animation = 'fadeUp .5s ease both';
+  });
+</script>
+
+
+<!-- Vanilla Tilt for 3D Cards -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js">
+</script>
+
+<script>
+  VanillaTilt.init(document.querySelectorAll(".tilt-card"), {
+    max: 6,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.15,
+  });
+
+  // Mouse Parallax shapes
+  document.addEventListener("mousemove", (e) => {
+    document.querySelectorAll(".parallax-shape").forEach(shape => {
+      const speed = shape.getAttribute("data-speed");
+      const x = (window.innerWidth - e.pageX * speed) / 100;
+      const y = (window.innerHeight - e.pageY * speed) / 100;
+      shape.style.transform = `translateX(${x}px) translateY(${y}px)`;
+    });
+  });
+</script>
+
+
+
+<script>
+  // Theme Toggle Logic
+  (function() {
+    const themeToggle = document.getElementById("themeToggle");
+    const currentTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    
+    if (currentTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        let theme = document.documentElement.getAttribute("data-theme");
+        if (theme === "dark") {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("theme", "light");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("theme", "dark");
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
